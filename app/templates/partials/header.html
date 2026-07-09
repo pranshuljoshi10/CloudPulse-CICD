@@ -1,0 +1,47 @@
+{% from "partials/icons.html" import icon_logo, icon_github, icon_sun, icon_moon %}
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__brand">
+      <span class="site-header__brand-icon">{{ icon_logo() }}</span>
+      <span class="site-header__brand-name">CloudPulse-CICD</span>
+      <span class="status-dot status-dot--info" id="header-status-dot" role="status" aria-live="polite" aria-label="Checking system status"></span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Primary">
+      <a href="/" class="site-header__nav-link {{ 'is-active' if active_page == 'home' else '' }}" {% if active_page == 'home' %}aria-current="page"{% endif %}>Overview</a>
+      <a href="/health-ui" class="site-header__nav-link {{ 'is-active' if active_page == 'health' else '' }}" {% if active_page == 'health' %}aria-current="page"{% endif %}>Health</a>
+      <a href="/metrics-ui" class="site-header__nav-link {{ 'is-active' if active_page == 'metrics' else '' }}" {% if active_page == 'metrics' %}aria-current="page"{% endif %}>Metrics</a>
+      <a href="/version-ui" class="site-header__nav-link {{ 'is-active' if active_page == 'version' else '' }}" {% if active_page == 'version' %}aria-current="page"{% endif %}>Version</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark theme" aria-pressed="false">
+        <span class="theme-icon-sun">{{ icon_sun() }}</span>
+        <span class="theme-icon-moon" hidden>{{ icon_moon() }}</span>
+      </button>
+      <a href="https://github.com/{{ github_repo | default('your-org/cloudpulse-cicd') }}" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="View source on GitHub">
+        {{ icon_github() }}
+      </a>
+    </div>
+  </div>
+</header>
+
+<nav class="tab-bar" aria-label="Primary">
+  {% from "partials/icons.html" import icon_home, icon_heart_pulse, icon_bar_chart, icon_git_commit %}
+  <a href="/" class="tab-bar__item {{ 'is-active' if active_page == 'home' else '' }}" {% if active_page == 'home' %}aria-current="page"{% endif %}>
+    {{ icon_home() }}
+    <span>Overview</span>
+  </a>
+  <a href="/health-ui" class="tab-bar__item {{ 'is-active' if active_page == 'health' else '' }}" {% if active_page == 'health' %}aria-current="page"{% endif %}>
+    {{ icon_heart_pulse() }}
+    <span>Health</span>
+  </a>
+  <a href="/metrics-ui" class="tab-bar__item {{ 'is-active' if active_page == 'metrics' else '' }}" {% if active_page == 'metrics' %}aria-current="page"{% endif %}>
+    {{ icon_bar_chart() }}
+    <span>Metrics</span>
+  </a>
+  <a href="/version-ui" class="tab-bar__item {{ 'is-active' if active_page == 'version' else '' }}" {% if active_page == 'version' %}aria-current="page"{% endif %}>
+    {{ icon_git_commit() }}
+    <span>Version</span>
+  </a>
+</nav>

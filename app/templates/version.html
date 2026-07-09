@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon_tag, icon_git_commit, icon_clock, icon_server, icon_copy,
+   icon_refresh, icon_arrow_right %}
+
+{% block title %}CloudPulse-CICD — Version{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/version.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  {# ---- 1. Page Header Strip (mirrors Health/Metrics header pattern) ---- #}
+  <section class="version-header">
+    <div>
+      <h1 class="version-header__title">Version</h1>
+      <p class="version-header__desc">Build, deployment, and release information for the running service.</p>
+    </div>
+    <div class="version-header__actions">
+      <button type="button" class="btn btn-secondary" id="version-refresh-btn" aria-label="Refresh version data">
+        <span id="version-refresh-icon">{{ icon_refresh() }}</span>
+        <span>Refresh</span>
+      </button>
+    </div>
+  </section>
+
+  <p class="version-last-checked">
+    Last checked: <span id="version-last-checked-value">—</span>
+  </p>
+
+  {# ---- 2. Summary Cards (reuses shared .card component from components.css) ---- #}
+  <section class="version-summary-cards" aria-label="Version summary">
+    <div class="card" id="card-version-current">
+      <div class="card__label-row">{{ icon_tag() }}<span class="card__label">CURRENT VERSION</span></div>
+      <div class="card__value mono skeleton" id="card-version-current-value">&nbsp;</div>
+    </div>
+    <div class="card" id="card-version-commit">
+      <div class="card__label-row">{{ icon_git_commit() }}<span class="card__label">GIT COMMIT</span></div>
+      <div class="card__value mono skeleton" id="card-version-commit-value">&nbsp;</div>
+    </div>
+    <div class="card" id="card-version-build-date">
+      <div class="card__label-row">{{ icon_clock() }}<span class="card__label">BUILD DATE</span></div>
+      <div class="card__value skeleton" id="card-version-build-date-value">&nbsp;</div>
+    </div>
+    <div class="card" id="card-version-environment">
+      <div class="card__label-row">{{ icon_server() }}<span class="card__label">ENVIRONMENT</span></div>
+      <div class="card__value skeleton" id="card-version-environment-value">&nbsp;</div>
+    </div>
+  </section>
+
+  {# ---- 3. Deployment History (reuses shared .data-table from components.css) ---- #}
+  <section class="version-history-section">
+    <h2 class="section-heading">Deployment History</h2>
+    <p class="section-subtext">Recent releases deployed to this environment</p>
+
+    <div class="card version-history-card">
+      <table class="data-table" aria-describedby="version-history-desc">
+        <thead>
+          <tr>
+            <th scope="col">Version</th>
+            <th scope="col">Commit</th>
+            <th scope="col">Deployed</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="version-history-body">
+          {# Skeleton placeholder rows shown until mock/real data loads #}
+          <tr>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+          </tr>
+          <tr>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {# ---- 4. Raw Response Panel ---- #}
+  <section class="version-raw-section">
+    <h2 class="section-heading">Raw Response</h2>
+    <p class="section-subtext">Exact payload returned by the version endpoint</p>
+
+    <div class="version-raw-panel">
+      <div class="version-raw-panel__toolbar">
+        <span class="badge" id="version-raw-endpoint-badge">GET /version</span>
+        <button type="button" class="icon-btn" id="version-raw-copy-btn" aria-label="Copy raw response to clipboard">
+          {{ icon_copy() }}
+        </button>
+      </div>
+      <pre class="version-raw-panel__body mono" id="version-raw-body">Loading…</pre>
+    </div>
+  </section>
+
+  {# ---- 5. Navigation-out row (mirrors Health/Metrics nav-out-row) ---- #}
+  <nav class="version-nav-out-row" aria-label="Explore other dashboard pages">
+    <a href="/"><span class="version-icon-flip">{{ icon_arrow_right() }}</span> Back to Overview</a>
+    <a href="/health-ui">View Health {{ icon_arrow_right() }}</a>
+    <a href="/metrics-ui">View Metrics {{ icon_arrow_right() }}</a>
+  </nav>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/version.js') }}"></script>
+{% endblock %}

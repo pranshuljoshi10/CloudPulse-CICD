@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon_activity, icon_alert, icon_clock, icon_server, icon_copy,
+   icon_refresh, icon_arrow_right %}
+
+{% block title %}CloudPulse-CICD — Metrics{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/metrics.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  {# ---- 1. Page Header Strip (mirrors Health's page-header pattern) ---- #}
+  <section class="metrics-header">
+    <div>
+      <h1 class="metrics-header__title">Metrics</h1>
+      <p class="metrics-header__desc">Aggregated request and performance metrics collected via Prometheus.</p>
+    </div>
+    <div class="metrics-header__actions">
+      <button type="button" class="btn btn-secondary" id="metrics-refresh-btn" aria-label="Refresh metrics data">
+        <span id="metrics-refresh-icon">{{ icon_refresh() }}</span>
+        <span>Refresh</span>
+      </button>
+    </div>
+  </section>
+
+  <p class="metrics-last-scraped">
+    Last scraped: <span id="metrics-last-scraped-value">—</span>
+  </p>
+
+  {# ---- 2. KPI Cards (reuses shared .card--kpi variant from components.css,
+       explicitly documented there as "Metrics page" sizing) ---- #}
+  <section class="metrics-summary-kpis" aria-label="Metrics summary">
+    <div class="card card--kpi" id="card-metrics-requests">
+      <div class="card__label-row">{{ icon_activity() }}<span class="card__label">TOTAL REQUESTS (24H)</span></div>
+      <div class="card__value skeleton" id="card-metrics-requests-value">&nbsp;</div>
+    </div>
+    <div class="card card--kpi" id="card-metrics-error-rate">
+      <div class="card__label-row">{{ icon_alert() }}<span class="card__label">ERROR RATE</span></div>
+      <div class="card__value skeleton" id="card-metrics-error-rate-value">&nbsp;</div>
+    </div>
+    <div class="card card--kpi" id="card-metrics-response-time">
+      <div class="card__label-row">{{ icon_clock() }}<span class="card__label">AVG RESPONSE TIME</span></div>
+      <div class="card__value mono skeleton" id="card-metrics-response-time-value">&nbsp;</div>
+    </div>
+    <div class="card card--kpi" id="card-metrics-connections">
+      <div class="card__label-row">{{ icon_server() }}<span class="card__label">ACTIVE CONNECTIONS</span></div>
+      <div class="card__value skeleton" id="card-metrics-connections-value">&nbsp;</div>
+    </div>
+  </section>
+
+  {# ---- 3. Request Breakdown (reuses shared .data-table from components.css) ---- #}
+  <section class="metrics-table-section">
+    <h2 class="section-heading">Request Breakdown</h2>
+    <p class="section-subtext">Per-endpoint request volume and latency</p>
+
+    <div class="card metrics-table-card">
+      <table class="data-table" aria-describedby="metrics-table-desc">
+        <thead>
+          <tr>
+            <th scope="col">Endpoint</th>
+            <th scope="col">Requests</th>
+            <th scope="col">Avg Latency</th>
+            <th scope="col">Error Rate</th>
+          </tr>
+        </thead>
+        <tbody id="metrics-table-body">
+          {# Skeleton placeholder rows shown until mock/real data loads #}
+          <tr>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+          </tr>
+          <tr>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+            <td class="skeleton">&nbsp;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {# ---- 4. Raw Metrics Panel (Prometheus text exposition format) ---- #}
+  <section class="metrics-raw-section">
+    <h2 class="section-heading">Raw Metrics</h2>
+    <p class="section-subtext">Exact Prometheus exposition output from the metrics endpoint</p>
+
+    <div class="metrics-raw-panel">
+      <div class="metrics-raw-panel__toolbar">
+        <span class="badge" id="metrics-raw-endpoint-badge">GET /metrics</span>
+        <button type="button" class="icon-btn" id="metrics-raw-copy-btn" aria-label="Copy raw metrics to clipboard">
+          {{ icon_copy() }}
+        </button>
+      </div>
+      <pre class="metrics-raw-panel__body mono" id="metrics-raw-body">Loading…</pre>
+    </div>
+  </section>
+
+  {# ---- 5. Navigation-out row (mirrors Health's nav-out-row for consistent page flow) ---- #}
+  <nav class="metrics-nav-out-row" aria-label="Explore other dashboard pages">
+    <a href="/"><span class="metrics-icon-flip">{{ icon_arrow_right() }}</span> Back to Overview</a>
+    <a href="/health-ui">View Health {{ icon_arrow_right() }}</a>
+    <a href="/version-ui">View Version {{ icon_arrow_right() }}</a>
+  </nav>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/metrics.js') }}"></script>
+{% endblock %}

@@ -6,7 +6,7 @@ Production-ready Flask application exposing health, metrics, and version endpoin
 import os
 import time
 import logging
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from prometheus_client import Counter, generate_latest, CONTENT_TYPE_LATEST
 
 # ---------------------------------------------------------------------------
@@ -65,12 +65,36 @@ def metrics():
 
 @app.route("/", methods=["GET"])
 def index():
-    """Root endpoint - basic service info."""
+    """Root endpoint - renders the Home page UI."""
+    return render_template("home.html", active_page="home")
+
+
+@app.route("/api", methods=["GET"])
+def api_info():
+    """Basic service info (relocated from '/', which now serves the Home page UI)."""
     return jsonify({
         "message": "CloudPulse-CICD Health Monitoring Service",
         "version": APP_VERSION,
         "endpoints": ["/health", "/version", "/metrics"]
     }), 200
+
+
+@app.route("/health-ui", methods=["GET"])
+def health_ui():
+    """Renders the Health page UI."""
+    return render_template("health.html", active_page="health")
+
+
+@app.route("/metrics-ui", methods=["GET"])
+def metrics_ui():
+    """Renders the Metrics page UI."""
+    return render_template("metrics.html", active_page="metrics")
+
+
+@app.route("/version-ui", methods=["GET"])
+def version_ui():
+    """Renders the Version page UI."""
+    return render_template("version.html", active_page="version")
 
 
 # ---------------------------------------------------------------------------

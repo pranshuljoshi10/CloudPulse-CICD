@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CloudPulse-CICD{% endblock %}</title>
+  <meta name="description" content="A containerized Flask service demonstrating a full CI/CD pipeline — from code to Azure, monitored end-to-end.">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  {% block extra_css %}{% endblock %}
+
+  <!--
+    Theme bootstrap: applied inline, before CSS paints, to avoid a light-mode
+    flash for users with a saved dark-theme preference. Reads localStorage only
+    (no cookies, no backend dependency) — matches "no auth/no backend changes" constraint.
+  -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cloudpulse-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { /* localStorage unavailable — default light theme stands */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="sr-only" href="#main-content">Skip to main content</a>
+
+  {% include "partials/header.html" %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/status.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

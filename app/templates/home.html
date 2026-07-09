@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon_activity, icon_clock, icon_tag, icon_server, icon_check, icon_arrow_right,
+   icon_github as icon_gh_node %}
+
+{% block title %}CloudPulse-CICD — Overview{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  {# ---- 1. Identity Strip ---- #}
+  <section class="identity-strip">
+    <div>
+      <h1 class="identity-strip__title">CloudPulse-CICD</h1>
+      <p class="identity-strip__desc">A containerized Flask service demonstrating a full CI/CD pipeline — from code to Azure, monitored end-to-end.</p>
+    </div>
+    <div class="identity-strip__status">
+      <span class="status-dot status-dot--info" id="home-status-dot" aria-hidden="true"></span>
+      <span class="status-label status-label--info" id="home-status-label">CHECKING...</span>
+    </div>
+  </section>
+
+  {# ---- 2. Capabilities Ribbon ---- #}
+  <section class="capabilities-ribbon" aria-label="Project capabilities">
+    <span class="capability-item">{{ icon_check() }} Dockerized</span>
+    <span class="capability-item">{{ icon_check() }} CI/CD Enabled</span>
+    <span class="capability-item">{{ icon_check() }} Infrastructure as Code</span>
+    <span class="capability-item">{{ icon_check() }} Health Monitoring</span>
+    <span class="capability-item">{{ icon_check() }} Automated Deployment</span>
+    <span class="capability-item">{{ icon_check() }} Production Ready</span>
+  </section>
+
+  {# ---- 3. Live Status Summary Cards ---- #}
+  <section class="status-cards" aria-label="Live system status">
+    <div class="card" id="card-status">
+      <div class="card__label-row">{{ icon_activity() }}<span class="card__label">SYSTEM STATUS</span></div>
+      <div class="card__value skeleton" id="card-status-value">&nbsp;</div>
+    </div>
+    <div class="card" id="card-uptime">
+      <div class="card__label-row">{{ icon_clock() }}<span class="card__label">UPTIME</span></div>
+      <div class="card__value skeleton" id="card-uptime-value">&nbsp;</div>
+    </div>
+    <div class="card" id="card-version">
+      <div class="card__label-row">{{ icon_tag() }}<span class="card__label">CURRENT VERSION</span></div>
+      <div class="card__value mono skeleton" id="card-version-value">&nbsp;</div>
+    </div>
+    <div class="card" id="card-environment">
+      <div class="card__label-row">{{ icon_server() }}<span class="card__label">ENVIRONMENT</span></div>
+      <div class="card__value skeleton" id="card-environment-value">&nbsp;</div>
+      <div class="card__sub" id="card-environment-sub"></div>
+    </div>
+  </section>
+
+  {# ---- 4. Architecture (primary section) ---- #}
+  <section class="architecture-section">
+    <h2 class="section-heading">Architecture</h2>
+    <p class="section-subtext">How code moves from commit to production</p>
+
+    <div class="architecture-panel">
+      <div class="architecture-diagram">
+        <div class="architecture-node">{{ icon_gh_node() }}<span>GitHub</span></div>
+        <div class="architecture-arrow">{{ icon_arrow_right() }}</div>
+        <div class="architecture-node">{{ icon_activity() }}<span>Azure DevOps</span></div>
+        <div class="architecture-arrow">{{ icon_arrow_right() }}</div>
+        <div class="architecture-node">{{ icon_server() }}<span>Docker Build</span></div>
+        <div class="architecture-arrow">{{ icon_arrow_right() }}</div>
+        <div class="architecture-node">{{ icon_tag() }}<span>Azure Container Registry</span></div>
+        <div class="architecture-arrow">{{ icon_arrow_right() }}</div>
+        <div class="architecture-node">{{ icon_server() }}<span>Terraform / App Service</span></div>
+        <div class="architecture-arrow">{{ icon_arrow_right() }}</div>
+        <div class="architecture-node">{{ icon_activity() }}<span>Flask + Prometheus</span></div>
+      </div>
+
+      <ul class="architecture-notes">
+        <li>Every push to main triggers an automated build and deployment via Azure DevOps.</li>
+        <li>The application is packaged as a Docker image and pushed to Azure Container Registry.</li>
+        <li>Infrastructure is provisioned and versioned using Terraform.</li>
+        <li>The running service exposes Prometheus metrics and a health check endpoint for monitoring.</li>
+      </ul>
+    </div>
+  </section>
+
+  {# ---- 5. Technology Stack ---- #}
+  <section class="tech-stack-section">
+    <h2 class="section-heading">Technology Stack</h2>
+    <div class="tech-stack-grid">
+      <div class="tech-badge">{{ icon_activity() }}<span>Flask</span></div>
+      <div class="tech-badge">{{ icon_server() }}<span>Docker</span></div>
+      <div class="tech-badge">{{ icon_tag() }}<span>Terraform</span></div>
+      <div class="tech-badge">{{ icon_activity() }}<span>Azure DevOps</span></div>
+      <div class="tech-badge">{{ icon_gh_node() }}<span>GitHub</span></div>
+      <div class="tech-badge">{{ icon_activity() }}<span>Python</span></div>
+      <div class="tech-badge">{{ icon_server() }}<span>Linux</span></div>
+      <div class="tech-badge">{{ icon_activity() }}<span>Prometheus</span></div>
+    </div>
+  </section>
+
+  {# ---- 6. SDLC Progress ---- #}
+  <section class="sdlc-section">
+    <h2 class="section-heading">SDLC Progress</h2>
+    <div class="sdlc-stepper">
+      {% for step in ["Requirement", "Design", "Development", "Testing", "Deployment", "Monitoring"] %}
+      <div class="sdlc-step">
+        <div class="sdlc-step__line"></div>
+        <div class="sdlc-step__node"></div>
+        <div class="sdlc-step__label">{{ step }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {# ---- 7. Navigation-out row ---- #}
+  <nav class="nav-out-row" aria-label="Explore dashboard pages">
+    <a href="/health-ui">View Health {{ icon_arrow_right() }}</a>
+    <a href="/metrics-ui">View Metrics {{ icon_arrow_right() }}</a>
+    <a href="/version-ui">View Version {{ icon_arrow_right() }}</a>
+    <a href="https://github.com/{{ github_repo | default('your-org/cloudpulse-cicd') }}" target="_blank" rel="noopener noreferrer">View GitHub {{ icon_arrow_right() }}</a>
+  </nav>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,585 @@
+/* ==========================================================================
+   CloudPulse-CICD — Shared Components
+   Header, Footer, Nav, Cards, Buttons, Badges, Status Dot, Tables
+   Every value below is traced to Design System v1 / High-Fidelity Mockup v1.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------- */
+/* Header (Desktop / Tablet)                                              */
+/* ---------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--transition-fast);
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-xs);
+}
+
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+}
+
+.site-header__brand-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-primary);
+}
+
+.site-header__brand-name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+}
+
+.site-header__brand .status-dot {
+  margin-left: var(--space-1);
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.site-header__nav-link {
+  position: relative;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-secondary);
+  padding-bottom: var(--space-4);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.site-header__nav-link:hover {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.site-header__nav-link.is-active {
+  color: var(--color-accent);
+}
+
+.site-header__nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  height: 2px;
+  background-color: var(--color-accent);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    height: var(--header-height-mobile);
+  }
+  .site-header__nav {
+    display: none; /* replaced by bottom tab bar */
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Icon button (GitHub, Refresh, Theme toggle)                            */
+/* ---------------------------------------------------------------------- */
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-primary);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Bottom tab bar (Mobile only)                                           */
+/* ---------------------------------------------------------------------- */
+
+.tab-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .tab-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--tabbar-height);
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .tab-bar__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .tab-bar__item:hover {
+    text-decoration: none;
+  }
+
+  .tab-bar__item svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tab-bar__item span {
+    font-size: 11px;
+    font-weight: var(--fw-medium);
+  }
+
+  .tab-bar__item.is-active {
+    color: var(--color-accent);
+  }
+
+  /* reserve space so tab bar never covers content */
+  body {
+    padding-bottom: var(--tabbar-height);
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Footer                                                                  */
+/* ---------------------------------------------------------------------- */
+
+.site-footer {
+  background-color: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-5) 0;
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.site-footer__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-secondary);
+}
+
+.site-footer__env-tag {
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.site-footer__center {
+  font-size: var(--fs-xs);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.site-footer__center .mono {
+  font-family: var(--font-mono);
+}
+
+.site-footer__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.site-footer__right a {
+  color: var(--color-text-secondary);
+  display: inline-flex;
+}
+
+.site-footer__right a:hover {
+  color: var(--color-text-primary);
+}
+
+.site-footer__right svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 767px) {
+  .site-footer__inner {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Status dot                                                              */
+/* ---------------------------------------------------------------------- */
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.status-dot--lg {
+  width: 12px;
+  height: 12px;
+}
+
+.status-dot--success {
+  background-color: var(--color-success);
+  animation: status-pulse var(--transition-pulse) infinite;
+}
+
+.status-dot--warning { background-color: var(--color-warning); }
+.status-dot--error { background-color: var(--color-error); }
+.status-dot--info { background-color: var(--color-info); }
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot--success { animation: none; }
+}
+
+.status-label {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+}
+
+.status-label--success { color: var(--color-success); }
+.status-label--warning { color: var(--color-warning); }
+.status-label--error { color: var(--color-error); }
+.status-label--info { color: var(--color-text-secondary); }
+
+/* ---------------------------------------------------------------------- */
+/* Card (base component — used for Status/KPI/Info cards everywhere)      */
+/* ---------------------------------------------------------------------- */
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  transition: border-color var(--transition-fast);
+}
+
+.card:hover {
+  border-color: #AFB8C1;
+}
+
+[data-theme="dark"] .card:hover {
+  border-color: #3D4551;
+}
+
+.card__label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.card__label-row svg {
+  width: 16px;
+  height: 16px;
+}
+
+.card__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-secondary);
+}
+
+.card__value {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+  margin-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.card__value.mono {
+  font-family: var(--font-mono);
+}
+
+.card__sub {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* KPI variant — larger padding + larger number (Metrics page) */
+.card--kpi {
+  padding: var(--space-5);
+}
+
+.card--kpi .card__value {
+  font-size: var(--fs-2xl);
+}
+
+/* Unavailable / error state inside a card */
+.card__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-error);
+  font-size: var(--fs-sm);
+  margin-top: var(--space-2);
+}
+
+.card__error svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Buttons                                                                 */
+/* ---------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  padding: 8px 16px;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-alt);
+  text-decoration: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn .icon-spin {
+  animation: icon-spin var(--transition-spin) linear infinite;
+}
+
+@keyframes icon-spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Badges                                                                   */
+/* ---------------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-primary);
+}
+
+.badge--accent {
+  border-color: transparent;
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent);
+}
+
+.badge--success {
+  border-color: transparent;
+  background-color: var(--color-success-fill);
+  color: var(--color-success);
+}
+
+.badge--warning {
+  border-color: transparent;
+  background-color: var(--color-warning-fill);
+  color: var(--color-warning);
+}
+
+.badge--error {
+  border-color: transparent;
+  background-color: var(--color-error-fill);
+  color: var(--color-error);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Table (Health check rows, etc.)                                        */
+/* ---------------------------------------------------------------------- */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table thead th {
+  text-align: left;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-alt);
+  padding: var(--space-3) var(--space-4);
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: background-color var(--transition-fast);
+}
+
+.data-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.data-table td {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-primary);
+  min-height: 44px;
+}
+
+/* Key-value row layout (used on Health check card, row-based) */
+.kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.kv-row:last-child {
+  border-bottom: none;
+}
+
+.kv-row__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-secondary);
+}
+
+.kv-row__value {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-primary);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Toast (Copy confirmation)                                              */
+/* ---------------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  bottom: calc(var(--space-5) + var(--tabbar-height, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-text-primary);
+  color: var(--color-bg);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-toast);
+  z-index: 200;
+}
+
+.toast.is-visible {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .toast {
+    bottom: calc(var(--tabbar-height) + var(--space-4));
+  }
+}

@@ -1,0 +1,125 @@
+/* ==========================================================================
+   CloudPulse-CICD — Design Tokens
+   Source of truth: Design System v1 (approved).
+   No values in this file are invented — every token maps 1:1 to a spec entry.
+   ========================================================================== */
+
+:root {
+  /* ---- Color: Neutrals (Light theme, default) ---- */
+  --color-bg: #F6F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F0F2F5;
+  --color-border: #D0D7DE;
+  --color-border-subtle: #E8EBEF;
+  --color-text-primary: #1B1F24;
+  --color-text-secondary: #57606A;
+  --color-text-muted: #8B949E;
+
+  /* ---- Color: Accent ---- */
+  --color-accent: #0969DA;
+  --color-accent-hover: #0757BA;
+  --color-accent-subtle: #DDF0FF;
+
+  /* ---- Color: Semantic / Status ---- */
+  --color-success: #1A7F37;
+  --color-success-fill: #DAFBE1;
+  --color-warning: #9A6700;
+  --color-warning-fill: #FFF8C5;
+  --color-error: #CF222E;
+  --color-error-fill: #FFEBE9;
+  --color-info: #57606A;
+  --color-info-fill: #F0F2F5;
+
+  /* ---- Typography ---- */
+  --font-ui: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-body: 1.5;
+  --lh-heading: 1.25;
+  --lh-mono: 1.4;
+
+  /* ---- Spacing (8px base unit) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* ---- Shadow ---- */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(27, 31, 36, 0.06);
+  --shadow-sm: 0 1px 3px rgba(27, 31, 36, 0.08);
+
+  /* ---- Motion ---- */
+  --transition-fast: 120ms ease;
+  --transition-toast: 200ms ease;
+  --transition-spin: 800ms linear;
+  --transition-pulse: 2s ease-in-out;
+
+  /* ---- Layout ---- */
+  --container-max: 1280px;
+  --header-height: 56px;
+  --header-height-mobile: 52px;
+  --tabbar-height: 56px;
+}
+
+/* ---- Dark theme (explicit palette, not an inverted filter) ---- */
+[data-theme="dark"] {
+  --color-bg: #0D1117;
+  --color-surface: #161B22;
+  --color-surface-alt: #1C2128;
+  --color-border: #30363D;
+  --color-border-subtle: #21262D;
+  --color-text-primary: #E6EDF3;
+  --color-text-secondary: #8B949E;
+  --color-text-muted: #6E7681;
+
+  --color-accent: #2F81F7;
+  --color-accent-hover: #388BFD;
+  --color-accent-subtle: #0C2D6B;
+
+  --color-success: #3FB950;
+  --color-success-fill: #0F2D1A;
+  --color-warning: #D29922;
+  --color-warning-fill: #3B2E05;
+  --color-error: #F85149;
+  --color-error-fill: #3B0E0E;
+  --color-info: #8B949E;
+  --color-info-fill: #1C2128;
+
+  /* Shadows removed entirely in dark mode per Design System v1 */
+  --shadow-xs: none;
+  --shadow-sm: none;
+}
+
+/* ---- Reduced motion (accessibility, per Design System v1 §20) ---- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-toast: 0ms;
+    --transition-spin: 800ms linear; /* spinner kept: communicates real in-flight state */
+    --transition-pulse: 0ms;
+  }
+}

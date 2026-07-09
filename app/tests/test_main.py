@@ -59,7 +59,7 @@ class TestIndexEndpoint:
         assert response.status_code == 200
 
     def test_index_response_body(self, client):
-        response = client.get("/")
+        response = client.get("/api")
         data = response.get_json()
         assert "endpoints" in data
         assert "/health" in data["endpoints"]

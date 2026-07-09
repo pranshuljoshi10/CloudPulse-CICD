@@ -1,0 +1,206 @@
+/* ==========================================================================
+   CloudPulse-CICD — Health page
+   Mirrors the structure and token usage of home.css for visual consistency.
+   All color/spacing/type values come from tokens.css — nothing invented here.
+   ========================================================================== */
+
+/* ---- 1. Page header strip (mirrors Home's .identity-strip) ---- */
+.health-header {
+  padding: var(--space-7) 0 var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.health-header__title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+}
+
+.health-header__desc {
+  font-size: var(--fs-base);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-2);
+  max-width: 560px;
+}
+
+.health-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-shrink: 0;
+}
+
+.health-header__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.health-last-checked {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+/* Refresh button spin state (uses shared .icon-spin keyframes from components.css) */
+#health-refresh-icon svg {
+  display: block;
+}
+
+#health-refresh-icon.is-spinning svg {
+  animation: icon-spin var(--transition-spin) linear infinite;
+}
+
+/* ---- 2. Summary cards (same grid rhythm as Home's .status-cards) ---- */
+.health-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+/* ---- Section heading (duplicated from home.css intentionally: each page
+   owns its own stylesheet; values are kept identical to preserve the
+   approved visual language across pages) ---- */
+.section-heading {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.section-subtext {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-5);
+  margin-top: calc(-1 * var(--space-1));
+}
+
+/* ---- 3. Dependency checks ---- */
+.health-checks-section {
+  margin-bottom: var(--space-7);
+}
+
+.health-checks-card {
+  padding: 0;
+}
+
+.health-checks-card .kv-row {
+  padding: 0 var(--space-4);
+}
+
+.health-checks-card .kv-row:first-child {
+  border-top: none;
+}
+
+/* Status indicator paired with each dependency's badge */
+.kv-row__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---- 4. Raw response panel ---- */
+.health-raw-section {
+  margin-bottom: var(--space-7);
+}
+
+.health-raw-panel {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.health-raw-panel__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.health-raw-panel__body {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-mono);
+  color: var(--color-text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* ---- 5. Navigation-out row (mirrors Home's .nav-out-row) ---- */
+.health-nav-out-row {
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--space-5);
+  margin-bottom: var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.health-nav-out-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-accent);
+}
+
+.health-nav-out-row a svg {
+  width: 16px;
+  height: 16px;
+}
+
+.health-icon-flip {
+  display: inline-flex;
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   Responsive — Tablet (768–1199px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+  .health-summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Responsive — Mobile (<768px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .health-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-6) 0 var(--space-2);
+  }
+
+  .health-header__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .health-summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .health-raw-panel__body {
+    font-size: var(--fs-xs);
+  }
+
+  .health-nav-out-row {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

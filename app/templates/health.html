@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon_activity, icon_clock, icon_server, icon_check, icon_alert,
+   icon_refresh, icon_copy, icon_arrow_right %}
+
+{% block title %}CloudPulse-CICD — Health{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/health.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  {# ---- 1. Page Header Strip (mirrors Home's identity-strip pattern) ---- #}
+  <section class="health-header">
+    <div>
+      <h1 class="health-header__title">Health</h1>
+      <p class="health-header__desc">Live status of the CloudPulse-CICD service and its dependencies.</p>
+    </div>
+    <div class="health-header__actions">
+      <div class="health-header__status">
+        <span class="status-dot status-dot--info" id="health-overall-dot" aria-hidden="true"></span>
+        <span class="status-label status-label--info" id="health-overall-label">CHECKING...</span>
+      </div>
+      <button type="button" class="btn btn-secondary" id="health-refresh-btn" aria-label="Refresh health data">
+        <span id="health-refresh-icon">{{ icon_refresh() }}</span>
+        <span>Refresh</span>
+      </button>
+    </div>
+  </section>
+
+  <p class="health-last-checked">
+    Last checked: <span id="health-last-checked-value">—</span>
+  </p>
+
+  {# ---- 2. Summary Cards (reuses shared .card component from components.css) ---- #}
+  <section class="health-summary-cards" aria-label="Health summary">
+    <div class="card" id="card-health-status">
+      <div class="card__label-row">{{ icon_activity() }}<span class="card__label">SYSTEM STATUS</span></div>
+      <div class="card__value skeleton" id="card-health-status-value">&nbsp;</div>
+    </div>
+    <div class="card" id="card-health-uptime">
+      <div class="card__label-row">{{ icon_clock() }}<span class="card__label">UPTIME</span></div>
+      <div class="card__value skeleton" id="card-health-uptime-value">&nbsp;</div>
+    </div>
+    <div class="card" id="card-health-response">
+      <div class="card__label-row">{{ icon_server() }}<span class="card__label">RESPONSE TIME</span></div>
+      <div class="card__value mono skeleton" id="card-health-response-value">&nbsp;</div>
+    </div>
+    <div class="card" id="card-health-checks">
+      <div class="card__label-row">{{ icon_check() }}<span class="card__label">DEPENDENCY CHECKS</span></div>
+      <div class="card__value skeleton" id="card-health-checks-value">&nbsp;</div>
+      <div class="card__sub" id="card-health-checks-sub"></div>
+    </div>
+  </section>
+
+  {# ---- 3. Dependency Checks (uses shared .kv-row, defined in components.css for "Health check card, row-based") ---- #}
+  <section class="health-checks-section">
+    <h2 class="section-heading">Dependency Checks</h2>
+    <p class="section-subtext">Status of each subsystem the service depends on</p>
+
+    <div class="card health-checks-card">
+      <div id="health-checks-list" aria-live="polite">
+        {# Skeleton placeholder rows shown until mock/real data loads #}
+        <div class="kv-row">
+          <span class="kv-row__label skeleton">&nbsp;</span>
+          <span class="kv-row__value skeleton">&nbsp;</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label skeleton">&nbsp;</span>
+          <span class="kv-row__value skeleton">&nbsp;</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label skeleton">&nbsp;</span>
+          <span class="kv-row__value skeleton">&nbsp;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ---- 4. Raw Response Panel ---- #}
+  <section class="health-raw-section">
+    <h2 class="section-heading">Raw Response</h2>
+    <p class="section-subtext">Exact payload returned by the health endpoint</p>
+
+    <div class="health-raw-panel">
+      <div class="health-raw-panel__toolbar">
+        <span class="badge" id="health-raw-endpoint-badge">GET /health</span>
+        <button type="button" class="icon-btn" id="health-raw-copy-btn" aria-label="Copy raw response to clipboard">
+          {{ icon_copy() }}
+        </button>
+      </div>
+      <pre class="health-raw-panel__body mono" id="health-raw-body">Loading…</pre>
+    </div>
+  </section>
+
+  {# ---- 5. Navigation-out row (mirrors Home's nav-out-row for consistent page flow) ---- #}
+  <nav class="health-nav-out-row" aria-label="Explore other dashboard pages">
+    <a href="/"><span class="health-icon-flip">{{ icon_arrow_right() }}</span> Back to Overview</a>
+    <a href="/metrics-ui">View Metrics {{ icon_arrow_right() }}</a>
+    <a href="/version-ui">View Version {{ icon_arrow_right() }}</a>
+  </nav>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/health.js') }}"></script>
+{% endblock %}

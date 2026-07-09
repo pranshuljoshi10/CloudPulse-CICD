@@ -1,0 +1,26 @@
+{% from "partials/icons.html" import icon_github, icon_linkedin %}
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__left">
+      <span>&copy; CloudPulse-CICD</span>
+      <span class="site-footer__env-tag" id="footer-env-tag">{{ environment | default('production') }}</span>
+    </div>
+
+    <div class="site-footer__center">
+      <span>Build <span class="mono" id="footer-build-hash">{{ build_hash | default('—') }}</span></span>
+      <span>&middot;</span>
+      <span>Deployed <span id="footer-deployed-at">{{ deployed_at | default('—') }}</span></span>
+    </div>
+
+    <div class="site-footer__right">
+      <a href="https://github.com/{{ github_repo | default('your-org/cloudpulse-cicd') }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+        {{ icon_github() }}
+      </a>
+      {% if linkedin_url %}
+      <a href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+        {{ icon_linkedin() }}
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</footer>

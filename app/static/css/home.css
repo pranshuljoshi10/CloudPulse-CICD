@@ -1,0 +1,388 @@
+/* ==========================================================================
+   CloudPulse-CICD — Home page
+   ========================================================================== */
+
+/* ---- 1. Identity strip ---- */
+.identity-strip {
+  padding: var(--space-7) 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.identity-strip__title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+}
+
+.identity-strip__desc {
+  font-size: var(--fs-base);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-2);
+  max-width: 560px;
+}
+
+.identity-strip__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* ---- 2. Capabilities ribbon ---- */
+.capabilities-ribbon {
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: var(--space-4) 0;
+  margin-bottom: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-6);
+}
+
+.capability-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-primary);
+}
+
+.capability-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+/* ---- 3. Status cards ---- */
+.status-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+/* ---- Section heading (shared by Architecture / Tech Stack / SDLC) ---- */
+.section-heading {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.section-subtext {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-5);
+  margin-top: calc(-1 * var(--space-1));
+}
+
+/* ---- 5. Architecture (primary section) ---- */
+.architecture-section {
+  margin-bottom: var(--space-7);
+}
+
+.architecture-panel {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.architecture-diagram {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.architecture-node {
+  width: 120px;
+  min-height: 64px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2);
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.architecture-node svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-primary);
+}
+
+.architecture-node span {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.architecture-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.architecture-arrow svg {
+  width: 24px;
+  height: 16px;
+}
+
+.architecture-notes {
+  list-style: none;
+  margin-top: var(--space-5);
+  max-width: 720px;
+}
+
+.architecture-notes li {
+  position: relative;
+  padding-left: var(--space-4);
+  font-size: var(--fs-base);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-2);
+}
+
+.architecture-notes li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 10px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-text-muted);
+}
+
+/* ---- 6. Technology stack ---- */
+.tech-stack-section {
+  margin-bottom: var(--space-7);
+}
+
+.tech-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.tech-badge {
+  height: 72px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  transition: border-color var(--transition-fast);
+}
+
+.tech-badge:hover {
+  border-color: #AFB8C1;
+}
+
+[data-theme="dark"] .tech-badge:hover {
+  border-color: #3D4551;
+}
+
+.tech-badge svg {
+  width: 24px;
+  height: 24px;
+  color: var(--color-text-primary);
+}
+
+.tech-badge span {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-primary);
+}
+
+/* ---- 7. SDLC progress ---- */
+.sdlc-section {
+  margin-bottom: var(--space-7);
+}
+
+.sdlc-stepper {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sdlc-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.sdlc-step__line {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-success);
+}
+
+.sdlc-step:last-child .sdlc-step__line {
+  display: none;
+}
+
+.sdlc-step__node {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-success);
+  z-index: 1;
+}
+
+.sdlc-step__label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-primary);
+  margin-top: var(--space-2);
+  text-align: center;
+}
+
+/* ---- 8. Navigation-out row ---- */
+.nav-out-row {
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: var(--space-5);
+  margin-bottom: var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.nav-out-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-accent);
+}
+
+.nav-out-row a svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==========================================================================
+   Responsive — Tablet (768–1199px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+  .status-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tech-stack-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .capabilities-ribbon {
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .sdlc-stepper {
+    flex-wrap: wrap;
+    row-gap: var(--space-5);
+  }
+
+  .sdlc-step {
+    flex: 0 0 33.333%;
+  }
+
+  .sdlc-step:nth-child(3) .sdlc-step__line {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive — Mobile (<768px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .identity-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-6) 0 var(--space-5);
+  }
+
+  .capabilities-ribbon {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .status-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .architecture-panel {
+    padding: var(--space-4);
+  }
+
+  .architecture-diagram {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .architecture-node {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 48px;
+  }
+
+  .architecture-arrow {
+    align-self: center;
+    transform: rotate(90deg);
+  }
+
+  .tech-stack-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sdlc-stepper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .sdlc-step {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .sdlc-step__line {
+    display: none;
+  }
+
+  .sdlc-step__label {
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .nav-out-row {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
