@@ -1,0 +1,30 @@
+# =============================================================================
+# CloudPulse-CICD - Example Terraform Variable Values
+# Copy this file to "terraform.tfvars" and adjust values as needed.
+# terraform.tfvars is gitignored and must NEVER be committed with real values.
+# =============================================================================
+
+resource_group_name    = "cloudpulse-rg"
+location                = "East US"
+environment              = "production"
+
+container_registry_name = "cloudpulseacr"
+acr_sku                  = "Basic"
+
+app_service_plan_name    = "cloudpulse-asp"
+app_service_plan_sku     = "B1"
+
+app_service_name         = "cloudpulse-webapp"
+staging_slot_name        = "staging"
+
+docker_image_name        = "cloudpulse"
+docker_image_tag         = "latest"
+
+key_vault_name           = "cloudpulse-kv"
+app_insights_name        = "cloudpulse-appinsights"
+
+tags = {
+  project     = "CloudPulse-CICD"
+  managed_by  = "Terraform"
+  environment = "production"
+}

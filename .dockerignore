@@ -1,0 +1,46 @@
+# Git
+.git
+.gitignore
+.github
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.tox/
+venv/
+env/
+.venv/
+
+# Tests (not needed inside runtime image)
+tests/
+
+# Terraform / Infra
+infra/
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# Docker
+docker-compose.yml
+Dockerfile.*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docs
+README.md
+LICENSE
+*.md
+
+# Environment / secrets
+.env
+.env.*

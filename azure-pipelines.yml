@@ -1,0 +1,284 @@
+# =============================================================================
+# CloudPulse-CICD - Azure DevOps CI/CD Pipeline
+# Builds, tests, containerizes, and deploys the Flask health-monitoring
+# microservice to Azure App Service using a blue-green (slot-swap) strategy.
+# =============================================================================
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+# -----------------------------------------------------------------------------
+# Variable Group: linked from Azure DevOps Library, ideally backed by
+# Azure Key Vault. Contains secrets/config such as ACR credentials.
+# Create this group in Azure DevOps > Pipelines > Library named "cloudpulse-vg"
+# with variables: acrLoginServer, azureSubscription (service connection name)
+# -----------------------------------------------------------------------------
+variables:
+  - group: cloudpulse-vg
+  - name: resourceGroupName
+    value: "cloudpulse-rg"
+  - name: appServiceName
+    value: "cloudpulse-webapp"
+  - name: containerRegistryName
+    value: "cloudpulseacr"
+  - name: containerRegistryLoginServer
+    value: "cloudpulseacr.azurecr.io"
+  - name: imageName
+    value: "cloudpulse"
+  - name: imageTag
+    value: "$(Build.BuildId)"
+  - name: fullImageName
+    value: "$(containerRegistryLoginServer)/$(imageName):$(imageTag)"
+  - name: stagingSlot
+    value: "staging"
+  - name: productionSlot
+    value: "production"
+  # Name of the Azure Resource Manager service connection configured in
+  # Azure DevOps > Project Settings > Service Connections
+  - name: azureServiceConnection
+    value: "cloudpulse-azure-connection"
+  # Name of the ACR service/docker registry connection in Azure DevOps
+  - name: acrServiceConnection
+    value: "cloudpulse-acr-connection"
+
+pool:
+  vmImage: "ubuntu-latest"
+
+stages:
+
+  # ===========================================================================
+  # STAGE 1: Build & Test
+  # Checkout code, install Python, install dependencies, run unit tests,
+  # and publish test results to the Azure DevOps Test Results dashboard.
+  # ===========================================================================
+  - stage: BuildAndTest
+    displayName: "Stage 1 - Build & Test"
+    jobs:
+      - job: UnitTests
+        displayName: "Install Dependencies & Run Unit Tests"
+        steps:
+          - checkout: self
+            displayName: "Checkout Repository"
+
+          - task: UsePythonVersion@0
+            displayName: "Install Python 3.12"
+            inputs:
+              versionSpec: "3.12"
+              addToPath: true
+
+          - script: |
+              python -m pip install --upgrade pip
+              pip install -r app/requirements.txt
+            displayName: "Install Dependencies"
+
+          - script: |
+              cd app
+              python -m pytest tests/ --junitxml=$(Build.SourcesDirectory)/test-results/results.xml --cov=. --cov-report=xml
+            displayName: "Run Unit Tests"
+
+          - task: PublishTestResults@2
+            displayName: "Publish Test Results"
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: "JUnit"
+              testResultsFiles: "test-results/results.xml"
+              searchFolder: "$(Build.SourcesDirectory)"
+              failTaskOnFailedTests: true
+              testRunTitle: "CloudPulse Unit Tests"
+
+  # ===========================================================================
+  # STAGE 2: Build & Push Docker Image
+  # Builds the production Docker image, tags it with the Build ID, logs into
+  # Azure Container Registry, and pushes the image.
+  # ===========================================================================
+  - stage: BuildAndPushImage
+    displayName: "Stage 2 - Build & Push Docker Image"
+    dependsOn: BuildAndTest
+    condition: succeeded()
+    jobs:
+      - job: DockerBuildPush
+        displayName: "Build, Tag & Push Image to ACR"
+        steps:
+          - checkout: self
+            displayName: "Checkout Repository"
+
+          - task: Docker@2
+            displayName: "Build Docker Image"
+            inputs:
+              command: "build"
+              repository: "$(imageName)"
+              dockerfile: "app/Dockerfile"
+              buildContext: "app"
+              containerRegistry: "$(acrServiceConnection)"
+              tags: |
+                $(imageTag)
+                latest
+
+          - task: Docker@2
+            displayName: "Login to Azure Container Registry"
+            inputs:
+              command: "login"
+              containerRegistry: "$(acrServiceConnection)"
+
+          - task: Docker@2
+            displayName: "Push Docker Image to ACR"
+            inputs:
+              command: "push"
+              repository: "$(imageName)"
+              containerRegistry: "$(acrServiceConnection)"
+              tags: |
+                $(imageTag)
+                latest
+
+  # ===========================================================================
+  # STAGE 3: Deploy to Staging Slot
+  # Deploys the newly pushed container image to the Azure App Service
+  # "staging" deployment slot.
+  # ===========================================================================
+  - stage: DeployStaging
+    displayName: "Stage 3 - Deploy to Staging Slot"
+    dependsOn: BuildAndPushImage
+    condition: succeeded()
+    jobs:
+      - deployment: DeployToStagingSlot
+        displayName: "Deploy Container to Staging Slot"
+        environment: "cloudpulse-staging"
+        pool:
+          vmImage: "ubuntu-latest"
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureWebAppContainer@1
+                  displayName: "Deploy to App Service Staging Slot"
+                  inputs:
+                    azureSubscription: "$(azureServiceConnection)"
+                    appName: "$(appServiceName)"
+                    slotName: "$(stagingSlot)"
+                    containers: "$(fullImageName)"
+
+  # ===========================================================================
+  # STAGE 4: Smoke Test
+  # Validates the /health endpoint on the staging slot before allowing
+  # promotion to production.
+  # ===========================================================================
+  - stage: SmokeTestStaging
+    displayName: "Stage 4 - Run Smoke Test"
+    dependsOn: DeployStaging
+    condition: succeeded()
+    jobs:
+      - job: SmokeTest
+        displayName: "Validate Staging Health Endpoint"
+        steps:
+          - checkout: self
+            displayName: "Checkout Repository"
+
+          - script: |
+              chmod +x scripts/smoke_test.sh
+              ./scripts/smoke_test.sh "https://$(appServiceName)-$(stagingSlot).azurewebsites.net"
+            displayName: "Run Smoke Test Against Staging Slot"
+            env:
+              SMOKE_TEST_MAX_RETRIES: 5
+              SMOKE_TEST_RETRY_DELAY: 10
+
+  # ===========================================================================
+  # STAGE 5: Manual Approval
+  # Requires a human approver (configured on the "cloudpulse-production"
+  # environment in Azure DevOps > Pipelines > Environments) before proceeding
+  # to production slot swap.
+  # ===========================================================================
+  - stage: ManualApproval
+    displayName: "Stage 5 - Manual Approval for Production"
+    dependsOn: SmokeTestStaging
+    condition: succeeded()
+    jobs:
+      - deployment: AwaitApproval
+        displayName: "Await Manual Approval"
+        environment: "cloudpulse-production-approval"
+        pool: server
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: echo "Manual approval granted. Proceeding to production slot swap."
+                  displayName: "Approval Confirmation"
+
+  # ===========================================================================
+  # STAGE 6: Production Slot Swap
+  # Performs the zero-downtime blue-green deployment by swapping the
+  # validated staging slot into production using Azure CLI.
+  # ===========================================================================
+  - stage: ProductionSlotSwap
+    displayName: "Stage 6 - Production Slot Swap"
+    dependsOn: ManualApproval
+    condition: succeeded()
+    jobs:
+      - job: SlotSwap
+        displayName: "Swap Staging Slot into Production"
+        steps:
+          - checkout: self
+            displayName: "Checkout Repository"
+
+          - task: AzureCLI@2
+            displayName: "Execute Slot Swap via Azure CLI"
+            inputs:
+              azureSubscription: "$(azureServiceConnection)"
+              scriptType: "bash"
+              scriptLocation: "scriptPath"
+              scriptPath: "scripts/deploy_slot_swap.sh"
+              failOnStandardError: true
+            env:
+              AZURE_RESOURCE_GROUP: "$(resourceGroupName)"
+              AZURE_APP_SERVICE_NAME: "$(appServiceName)"
+              SOURCE_SLOT: "$(stagingSlot)"
+              TARGET_SLOT: "$(productionSlot)"
+
+  # ===========================================================================
+  # STAGE 7: Verify Production Deployment
+  # Final post-swap validation confirming the production slot is healthy
+  # and serving the newly deployed image.
+  # ===========================================================================
+  - stage: VerifyProduction
+    displayName: "Stage 7 - Verify Production Deployment"
+    dependsOn: ProductionSlotSwap
+    condition: succeeded()
+    jobs:
+      - job: VerifyProd
+        displayName: "Verify Production Health Endpoint"
+        steps:
+          - checkout: self
+            displayName: "Checkout Repository"
+
+          - script: |
+              chmod +x scripts/smoke_test.sh
+              ./scripts/smoke_test.sh "https://$(appServiceName).azurewebsites.net"
+            displayName: "Run Post-Swap Verification Against Production"
+            env:
+              SMOKE_TEST_MAX_RETRIES: 5
+              SMOKE_TEST_RETRY_DELAY: 10
+
+          - task: AzureCLI@2
+            displayName: "Confirm Production App Service State"
+            inputs:
+              azureSubscription: "$(azureServiceConnection)"
+              scriptType: "bash"
+              scriptLocation: "inlineScript"
+              inlineScript: |
+                echo "Checking production slot state for $(appServiceName)..."
+                state=$(az webapp show \
+                  --name "$(appServiceName)" \
+                  --resource-group "$(resourceGroupName)" \
+                  --query "state" -o tsv)
+                echo "Production state: $state"
+                if [ "$state" != "Running" ]; then
+                  echo "ERROR: Production App Service is not in Running state."
+                  exit 1
+                fi
+                echo "✅ Production deployment verified and running."

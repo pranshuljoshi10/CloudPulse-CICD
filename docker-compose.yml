@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# CloudPulse-CICD - Local Development / Testing Compose File
+# ---------------------------------------------------------------------------
+version: "3.9"
+
+services:
+  cloudpulse-app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    image: cloudpulse-cicd:local
+    container_name: cloudpulse-cicd-local
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - APP_VERSION=1.0.0-local
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - cloudpulse-net
+
+networks:
+  cloudpulse-net:
+    driver: bridge
